@@ -1,0 +1,19 @@
+# Kontrola před sloučením: odkazy, obrázky, syntaxe JavaScriptu. Nic nenasazuje.
+name: Testy
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: python3 tests/kontrola.py
+      - run: for f in js/*.js; do node --check "$f" || exit 1; done
